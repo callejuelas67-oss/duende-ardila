@@ -236,6 +236,277 @@ body.pdi-mode #sstars,body.pdi-mode #gstars{order:7}
   .pr-item .em{font-size:3rem;display:block}
   .diploma-card{border:6px double #000!important;background:#fff!important;color:#000!important;max-width:100%!important;page-break-inside:avoid}
 }
+/* ===== SISTEMA INTEGRAL PRIORIDADES 1-4 (v2): SIN SOLAPAMIENTOS Y SIMBOLOGÍA INFANTIL ===== */
+:root {
+  --ui-h: clamp(42px, 5.8vh, 52px);
+  --pic-story: clamp(2.4rem, 7vh, 4.6rem);
+  --txt-story: clamp(1.1rem, 2.5vw, 1.85rem);
+  --txt-lyric: clamp(1.15rem, 2.7vw, 1.95rem);
+  --opt-sz: clamp(96px, 16vw, 145px);
+}
+
+/* Cabeceras minimalistas sin duplicidades */
+header {
+  padding: 5px 10px !important;
+  min-height: var(--ui-h);
+  gap: 8px !important;
+}
+header h2 {
+  font-size: clamp(0.98rem, 2.1vw, 1.28rem) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#lib header #lSet, #lib header #lMore,
+#story header #sSet, #story header #sCalm,
+#player header #pSet, #player header #pCalm,
+#game header #gSet, #game header #gCalm,
+#talk header #tSet, #talk header #tCalm,
+#asm header #aCalm,
+#bank header #bSet,
+#editor header #edSet {
+  display: none !important;
+}
+
+.ib {
+  width: var(--ui-h) !important;
+  height: var(--ui-h) !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  font-size: 1.2rem !important;
+  border-width: 2px !important;
+}
+
+/* Barra inferior sin solapamientos: una sola fila flexible y bien espaciada */
+.bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 10px !important;
+  gap: clamp(6px, 1.5vw, 14px) !important;
+  min-height: calc(var(--ui-h) + 10px);
+  background: color-mix(in srgb, var(--card) 90%, transparent) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 2px solid color-mix(in srgb, var(--acc) 45%, transparent);
+  overflow-x: auto;
+}
+.play {
+  width: clamp(48px, 7vh, 60px) !important;
+  height: clamp(48px, 7vh, 60px) !important;
+  min-width: 48px !important;
+  font-size: 1.5rem !important;
+  flex-shrink: 0;
+}
+#sauto {
+  width: auto !important;
+  min-width: max-content !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  padding: 0 16px !important;
+  font-size: clamp(0.88rem, 1.6vw, 1rem) !important;
+  flex-shrink: 0;
+}
+
+#sprog {
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem) !important;
+  min-width: 3.4em !important;
+  flex-shrink: 0;
+}
+
+/* Botones de cambio de libro / canción / juego (simbología infantil clara y diferenciada) */
+.nav-item-btn {
+  width: auto !important;
+  padding: 0 10px !important;
+  border-radius: 14px !important;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem) !important;
+  background: color-mix(in srgb, var(--bg) 75%, transparent) !important;
+  border: 2px dashed var(--acc) !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Lecturas adaptativas sin scroll */
+#sbody {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 16px !important;
+  gap: clamp(6px, 1.4vh, 14px);
+}
+.spic {
+  font-size: var(--pic-story) !important;
+  padding: 2px !important;
+  gap: 10px !important;
+}
+.spic.sm { font-size: clamp(1.7rem, 3.8vh, 2.5rem) !important; }
+.stx {
+  font-size: calc(var(--txt-story) * var(--fs)) !important;
+  line-height: 1.42 !important;
+  max-width: 38em;
+}
+.stx p { margin: 0.2em 0 !important; }
+.est {
+  font-size: calc(var(--txt-story) * 0.85 * var(--fs)) !important;
+  padding: 5px 12px !important;
+  margin: 4px auto !important;
+}
+.sant, .smov {
+  font-size: clamp(0.92rem, 1.7vw, 1.18rem) !important;
+  padding: 5px 12px !important;
+  margin: 2px auto !important;
+}
+.stars {
+  padding: 2px 10px !important;
+  min-height: 1.3em !important;
+  font-size: 1.15rem !important;
+}
+
+/* Karaoke y Juegos escalados */
+.line { font-size: calc(var(--txt-lyric) * var(--fs)) !important; }
+.opt {
+  min-width: var(--opt-sz) !important;
+  min-height: var(--opt-sz) !important;
+  font-size: clamp(3rem, 7vw, 4.8rem) !important;
+}
+
+/* Pestaña menú lateral discreta */
+.sbt {
+  width: 34px !important;
+  height: 50px !important;
+  min-width: 34px !important;
+  opacity: 0.82;
+}
+.sbt:hover, .sbt:focus-visible { opacity: 1; }
+
+/* Botón acceso directo en portada */
+.c-skip-btn {
+  background: rgba(253, 241, 220, 0.14);
+  border: 2px solid #f3c05a;
+  color: #fdf1dc;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.c-skip-btn:hover { background: #f3c05a; color: #1d0d2a; }
+
+/* Preajustes de dispositivo en Zona Docente */
+.dev-presets button[aria-pressed="true"] {
+  background: var(--acc) !important;
+  color: var(--accfg) !important;
+  font-weight: 700;
+}
+
+/* ===== REDISEÑO ESCÉNICO DE PORTADA (DISEÑADOR UI/UX INFANTIL) ===== */
+#cover {
+  justify-content: center !important;
+  background: radial-gradient(circle at 28% 45%, #5e2140 0%, #2d112b 58%, #160a22 100%) !important;
+}
+#cover .ctop {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+#cover .ctop button { pointer-events: auto; }
+
+#cover .cwrap {
+  max-width: 1120px !important;
+  width: 94% !important;
+  padding: 54px 16px 16px !important;
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 3vw, 36px) !important;
+  align-items: center;
+}
+
+@media (min-width: 820px) and (orientation: landscape) {
+  #cover .cwrap {
+    grid-template-columns: 1.05fr 0.95fr !important;
+    text-align: left;
+  }
+  .cover-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .cover-right .cniv { justify-content: flex-start !important; }
+  .cover-right .cfoot { text-align: left !important; }
+}
+
+.cover-scene {
+  background: linear-gradient(180deg, rgba(253,241,220,0.06) 0%, rgba(28,58,110,0.28) 100%);
+  border: 2px solid rgba(243, 192, 90, 0.45);
+  border-radius: 32px;
+  padding: clamp(14px, 2.5vw, 24px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.cover-scene svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.cover-title {
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
+  color: #f3c05a;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+}
+.cover-sub {
+  margin: 6px 0 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-style: italic;
+  color: #fdf1dc;
+  opacity: 0.95;
+}
+.cover-desc {
+  margin: 4px 0 8px;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.5;
+  color: #ead6bd;
+  max-width: 34em;
+}
+
+/* Medallones de curso mejorados */
+#cover .cniv { gap: clamp(12px, 2vw, 20px) !important; }
+#cover .cniv button {
+  width: clamp(82px, 9vw, 102px) !important;
+  height: clamp(82px, 9vw, 102px) !important;
+  border-width: 3px !important;
+  position: relative;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+#cover .cniv button:hover { transform: translateY(-4px) scale(1.04); }
+#cover .cniv button.last-lv {
+  border-color: #ffd45e !important;
+  box-shadow: 0 0 0 4px rgba(255, 212, 94, 0.25), 0 8px 20px rgba(0,0,0,0.35);
+}
+#cover .cniv button.last-lv::after {
+  content: "⭐";
+  position: absolute;
+  top: -8px; right: -6px;
+  font-size: 1.2rem;
+}
+
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+
 
 </style>
 </head>
@@ -2217,6 +2488,298 @@ if($("cInst"))$("cInst").onclick=function(){
   deferredInstall.prompt();
   deferredInstall.userChoice.finally(function(){deferredInstall=null;$("cInst").hidden=true});
 };
+/* ===== MÓDULO INTEGRAL PRIORIDADES 1-4 (JS v2: SIMBOLOGÍA INFANTIL + CALIBRACIÓN DOCENTE) ===== */
+(function(){
+  // --- PRIORIDAD 1: Lecturas 100% legibles en todos los cursos ---
+  PROF[3] = {spd:0.8, fs:2, slv:2, hn:2, hold:4000, still:1, cas:"up", pdi:1};
+  PROF[4] = {spd:1,   fs:2, slv:2, hn:4, hold:2800, still:0, cas:"up", pdi:1};
+  PROF[5] = {spd:1,   fs:2, slv:2, hn:5, hold:2000, still:0, cas:"",   pdi:0};
+  if (slv < 2) slv = 2;
+
+  // --- PRIORIDAD 2: Cierre automático de desplegables al tocar fuera ---
+  document.addEventListener("pointerdown", function(e){
+    var side = $("side"), sbt = $("sbt");
+    if (side && side.classList.contains("open") && !side.contains(e.target) && e.target !== sbt) {
+      sideSet(false);
+    }
+    [["sctrls", "sTog"], ["pctrls", "pTog"]].forEach(function(pair){
+      var box = $(pair[0]), btn = $(pair[1]);
+      if (box && !box.hidden && !box.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        box.hidden = true;
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.querySelectorAll(".dua-bar-wrap").forEach(function(wrap){
+      var pan = wrap.querySelector("div");
+      if (pan && !pan.hidden && !wrap.contains(e.target)) pan.hidden = true;
+    });
+  });
+
+  // --- PRIORIDAD 3: Acceso directo y Carrusel con simbología infantil intuitiva ---
+  var cwrap = document.querySelector("#cover .cwrap"), niv = $("niv");
+  if (cwrap && niv && !$("cExploreAll")) {
+    var btnAll = document.createElement("button");
+    btnAll.id = "cExploreAll";
+    btnAll.className = "c-skip-btn";
+    btnAll.textContent = "🚀 Entrar directamente (ver todos los cursos)";
+    btnAll.onclick = function(){
+      ctx(); LV = 0; ftr = 0; trRow(true); sideRefresh(); zona("c");
+    };
+    niv.insertAdjacentElement("afterend", btnAll);
+  }
+  trRow(true);
+
+  function getFilteredItems(typeFilter) {
+    return CAT.filter(function(c){
+      if (!c.on) return false;
+      if (ftr && c.tr && c.tr !== ftr) return false;
+      if (typeFilter === "q") return (c.ty === "q" || c.ty === "l");
+      if (typeFilter === "j") return (c.ty === "j" && c.game);
+      return ((c.ty || "c") === "c");
+    });
+  }
+
+  function stepItem(typeFilter, delta) {
+    var list = getFilteredItems(typeFilter);
+    if (!list.length) return;
+    var idx = -1;
+    if (typeFilter === "q") idx = list.findIndex(function(c){ return ST && c.t === ST.titulo; });
+    else if (typeFilter === "j") idx = list.findIndex(function(c){ return c.game === gm; });
+    else idx = list.findIndex(function(c){ return c.t === $("stitle").textContent; });
+
+    var nextIdx = idx < 0 ? 0 : (idx + delta + list.length) % list.length;
+    var item = list[nextIdx];
+    if (typeFilter === "q") {
+      openStory(item.gen ? GEN(item.gen[0], item.gen[1]) : item.story);
+    } else if (typeFilter === "j") {
+      gOpen(item.game);
+    } else if (item.data) {
+      pause(); loadSong(item.data); reset();
+    }
+  }
+
+  // En Cuentos: ◀📖 (Otro cuento anterior) y 📖▶ (Otro cuento siguiente)
+  var sbar = document.querySelector("#story .bar");
+  if (sbar && !$("sPrevBook")) {
+    var bPB = document.createElement("button");
+    bPB.id = "sPrevBook"; bPB.className = "ib nav-item-btn"; bPB.title = "Otro cuento anterior";
+    bPB.setAttribute("aria-label", "Otro cuento anterior"); bPB.textContent = "◀📖";
+    bPB.onclick = function(){ stepItem("q", -1); };
+
+    var bNB = document.createElement("button");
+    bNB.id = "sNextBook"; bNB.className = "ib nav-item-btn"; bNB.title = "Otro cuento siguiente";
+    bNB.setAttribute("aria-label", "Otro cuento siguiente"); bNB.textContent = "📖▶";
+    bNB.onclick = function(){ stepItem("q", 1); };
+
+    sbar.insertBefore(bPB, sbar.firstChild);
+    sbar.appendChild(bNB);
+  }
+
+  // En Karaoke: ◀🎵 (Otra canción anterior) y 🎵▶ (Otra canción siguiente)
+  var pbar = document.querySelector("#player .bar");
+  if (pbar && !$("pPrevSong")) {
+    var bPS = document.createElement("button");
+    bPS.id = "pPrevSong"; bPS.className = "ib nav-item-btn"; bPS.title = "Otra canción anterior";
+    bPS.setAttribute("aria-label", "Otra canción anterior"); bPS.textContent = "◀🎵";
+    bPS.onclick = function(){ stepItem("c", -1); };
+
+    var bNS = document.createElement("button");
+    bNS.id = "pNextSong"; bNS.className = "ib nav-item-btn"; bNS.title = "Otra canción siguiente";
+    bNS.setAttribute("aria-label", "Otra canción siguiente"); bNS.textContent = "🎵▶";
+    bNS.onclick = function(){ stepItem("c", 1); };
+
+    pbar.insertBefore(bPS, pbar.firstChild);
+    pbar.appendChild(bNS);
+  }
+
+  // En Juegos: ◀🎮 (Otro juego) y 🎮▶ (Otro juego)
+  var ghead = document.querySelector("#game header");
+  if (ghead && !$("gNextGame")) {
+    var bPG = document.createElement("button");
+    bPG.id = "gPrevGame"; bPG.className = "ib nav-item-btn"; bPG.title = "Otro juego anterior";
+    bPG.setAttribute("aria-label", "Otro juego anterior"); bPG.textContent = "◀🎮";
+    bPG.onclick = function(){ stepItem("j", -1); };
+
+    var bNG = document.createElement("button");
+    bNG.id = "gNextGame"; bNG.className = "ib nav-item-btn"; bNG.title = "Otro juego siguiente";
+    bNG.setAttribute("aria-label", "Otro juego siguiente"); bNG.textContent = "🎮▶";
+    bNG.onclick = function(){ stepItem("j", 1); };
+
+    ghead.appendChild(bPG);
+    ghead.appendChild(bNG);
+  }
+
+  // --- PRIORIDAD 4: Calibración de pantalla ubicada en Zona Docente (🔧) ---
+  var dpanel = $("dpanel");
+  if (dpanel && !$("devPresets")) {
+    var devBox = document.createElement("div");
+    devBox.className = "ed-box";
+    devBox.innerHTML = '<h3>📐 Tamaño de pantalla del aula</h3>' +
+      '<p style="margin:0 0 8px;font-size:.92rem">Ajusta de golpe el tamaño de letras, pictogramas y botones según el dispositivo que estéis usando:</p>' +
+      '<div class="tg dev-presets" id="devPresets" role="group" aria-label="Calibración por dispositivo">' +
+      '<button type="button" data-dev="tab">📱 Tablet / Chromebook</button>' +
+      '<button type="button" data-dev="lap">💻 Portátil</button>' +
+      '<button type="button" data-dev="pdi">🖥️ Pizarra Digital (PDI)</button></div>';
+
+    var firstH3 = dpanel.querySelector("h3");
+    if (firstH3) dpanel.insertBefore(devBox, firstH3);
+    else dpanel.appendChild(devBox);
+
+    function applyDevicePreset(dev) {
+      S.dev = dev;
+      var rStyle = document.documentElement.style;
+      if (dev === "tab") {
+        S.fs = 2; S.lh = 1; S.pdi = 0;
+        rStyle.setProperty("--ui-h", "44px");
+        rStyle.setProperty("--pic-story", "clamp(2.2rem, 6vh, 3.6rem)");
+        rStyle.setProperty("--txt-story", "clamp(1.1rem, 2.2vw, 1.5rem)");
+      } else if (dev === "lap") {
+        S.fs = 2; S.lh = 2; S.pdi = 0;
+        rStyle.setProperty("--ui-h", "48px");
+        rStyle.setProperty("--pic-story", "clamp(2.6rem, 7vh, 4.4rem)");
+        rStyle.setProperty("--txt-story", "clamp(1.2rem, 2.5vw, 1.8rem)");
+      } else if (dev === "pdi") {
+        S.fs = 3; S.lh = 2; S.pdi = 1;
+        rStyle.setProperty("--ui-h", "56px");
+        rStyle.setProperty("--pic-story", "clamp(3.4rem, 9vh, 5.5rem)");
+        rStyle.setProperty("--txt-story", "clamp(1.4rem, 3vw, 2.2rem)");
+      }
+      document.querySelectorAll("#devPresets button").forEach(function(b){
+        b.setAttribute("aria-pressed", String(b.dataset.dev === dev));
+      });
+      apply();
+    }
+
+    devBox.querySelectorAll("button").forEach(function(b){
+      b.onclick = function(){ applyDevicePreset(b.dataset.dev); sfxOk(); };
+    });
+
+    if (!S.dev) {
+      var w = window.innerWidth;
+      applyDevicePreset(w <= 1024 ? "tab" : (w >= 1600 ? "pdi" : "lap"));
+    } else {
+      applyDevicePreset(S.dev);
+    }
+  }
+})();
+
+
+/* ===== REDISEÑO PORTADA ESCÉNICA + BOTÓN ÚNICO ⚙️ ===== */
+(function(){
+  // 1. Guardar último curso elegido sin añadir botones redundantes
+  var _origEntrar2 = entrar;
+  entrar = function(n){
+    try { localStorage.setItem("kdon_last_lv", String(n)); } catch(e) {}
+    _origEntrar2(n);
+  };
+  var lastLv = null;
+  try { lastLv = localStorage.getItem("kdon_last_lv"); } catch(e) {}
+
+  // 2. Reestructurar portada en 2 columnas panorámicas con escenario ilustrado
+  var cwrap = document.querySelector("#cover .cwrap");
+  var cpanel = document.querySelector("#cover .cpanel");
+  var niv = $("niv");
+  var tut = $("cTut");
+  var foot = document.querySelector("#cover .cfoot");
+
+  if (cwrap && cpanel && niv && !cwrap.dataset.redesigned) {
+    cwrap.dataset.redesigned = "1";
+    cwrap.textContent = "";
+
+    // Columna izquierda: Escenario ilustrado de La Ardila y la Bahía
+    var left = document.createElement("div");
+    left.className = "cover-scene";
+    left.innerHTML =
+      '<svg viewBox="0 0 360 240" role="img" aria-label="Cañaílla cantarina junto al faro de Sancti Petri y las estrellas">' +
+      // Estrellas
+      '<g fill="#fff3dc"><circle class="tw" cx="45" cy="34" r="2.5"/><circle class="tw" cx="115" cy="22" r="2"/><circle class="tw" cx="215" cy="28" r="3"/><circle class="tw" cx="315" cy="40" r="2.2"/><circle class="tw" cx="165" cy="48" r="1.8"/></g>' +
+      // Luna creciente
+      '<path d="M295 26 A22 22 0 1 0 322 52 A17 17 0 1 1 295 26 Z" fill="#ffd45e" opacity="0.9"/>' +
+      // Faro de Sancti Petri al fondo
+      '<path d="M56 168 L62 118 L72 118 L78 168 Z" fill="#fdf1dc" opacity="0.85"/>' +
+      '<rect x="60" y="110" width="14" height="8" rx="2" fill="#e9805a"/>' +
+      '<polygon points="74,114 145,96 145,130" fill="#ffd45e" opacity="0.16"/>' +
+      // Agua y marisma
+      '<path d="M0 172 Q90 160 180 172 T360 172 L360 240 L0 240 Z" fill="#1c3a6e" opacity="0.85"/>' +
+      '<path d="M18 192 Q105 180 190 192 T345 192" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>' +
+      // Cañaílla protagonista
+      '<g transform="translate(88, 62)" class="bob">' +
+      '<ellipse cx="106" cy="116" rx="70" ry="12" fill="#e9805a"/>' +
+      '<path d="M158 116 Q182 110 182 90 Q182 74 170 70" fill="none" stroke="#e9805a" stroke-width="14" stroke-linecap="round"/>' +
+      '<circle cx="169" cy="66" r="12" fill="#e9805a"/>' +
+      '<path d="M163 58 L155 38 M175 58 L184 38" stroke="#e9805a" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<circle cx="155" cy="36" r="5.5" fill="#fff3dc"/><circle cx="184" cy="36" r="5.5" fill="#fff3dc"/>' +
+      '<circle cx="155" cy="36" r="2.2" fill="#3a0f1c"/><circle cx="184" cy="36" r="2.2" fill="#3a0f1c"/>' +
+      '<path d="M162 71 Q169 79 176 71" fill="none" stroke="#3a0f1c" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="88" cy="78" r="46" fill="#f6c453"/>' +
+      '<path d="M88 78 a6 6 0 0 1 6 6 a12 12 0 0 1 -12 12 a18 18 0 0 1 -18 -18 a25 25 0 0 1 25 -25 a32 32 0 0 1 32 32" fill="none" stroke="#7d1530" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<g fill="#7d1530"><circle cx="65" cy="54" r="4"/><circle cx="114" cy="62" r="4"/><circle cx="72" cy="105" r="4"/></g>' +
+      '</g>' +
+      // Notas musicales flotando
+      '<g fill="#fff3dc" stroke="#fff3dc" stroke-width="3" stroke-linecap="round">' +
+      '<circle cx="112" cy="86" r="6" stroke="none"/><path d="M118 86 V56 Q129 60 131 71" fill="none"/>' +
+      '<circle cx="292" cy="96" r="5.5" stroke="none"/><path d="M297 96 V70 Q307 74 309 84" fill="none"/>' +
+      '</g></svg>';
+
+    // Columna derecha: Título, niveles y accesos limpios
+    var right = document.createElement("div");
+    right.className = "cover-right";
+    right.innerHTML =
+      '<div><h1 class="cover-title">¡Duende en La Ardila!</h1>' +
+      '<p class="cover-sub">La Gran Asamblea de las Cañaíllas Cantarinas</p></div>' +
+      '<p class="cover-desc">Un encuentro muy especial donde jugamos, leemos y cantamos con el compás de Camarón.</p>' +
+      '<strong style="font-size:1rem;color:#f3c05a;letter-spacing:.03em">ELIGE TU CURSO PARA ENTRAR:</strong>';
+
+    // Destacar el último curso usado con estrellita dorada en lugar de un botón extra
+    niv.querySelectorAll("button").forEach(function(b){
+      if (lastLv && b.dataset.n === lastLv) {
+        b.classList.add("last-lv");
+        b.title = "Último curso utilizado (" + lastLv + " años)";
+      }
+    });
+    right.appendChild(niv);
+
+    var actions = document.createElement("div");
+    actions.className = "cover-actions";
+
+    var btnAll = document.createElement("button");
+    btnAll.id = "cExploreAll";
+    btnAll.className = "c-skip-btn";
+    btnAll.textContent = "📚 Ver todo sin filtrar";
+    btnAll.onclick = function(){ ctx(); LV = 0; ftr = 0; trRow(true); sideRefresh(); zona("c"); };
+    actions.appendChild(btnAll);
+
+    if (tut) actions.appendChild(tut);
+    right.appendChild(actions);
+    if (foot) right.appendChild(foot);
+
+    cwrap.appendChild(left);
+    cwrap.appendChild(right);
+  }
+
+  // 3. Compactar el botón "⚙️ Opciones de aula" en Juegos, Asamblea y Hablamos
+  ["game", "asm", "talk"].forEach(function(id){
+    var scr = $(id);
+    if (!scr) return;
+    var wrap = scr.querySelector(".dua-bar-wrap");
+    var head = scr.querySelector("header");
+    if (wrap && head) {
+      var tog = wrap.querySelector("button");
+      var pan = wrap.querySelector("div");
+      if (tog && pan) {
+        tog.textContent = "⚙️";
+        tog.title = "Opciones de aula";
+        tog.setAttribute("aria-label", "Opciones de aula");
+        tog.style.cssText = "";
+        head.appendChild(tog);
+        wrap.style.padding = "0 14px";
+        pan.style.marginTop = "4px";
+      }
+    }
+  });
+})();
+
+
 
 apply();
 })();

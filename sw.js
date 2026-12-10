@@ -1,4 +1,4 @@
-const CACHE_NAME = "duende-ardila-v6";
+const CACHE_NAME = "duende-ardila-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
