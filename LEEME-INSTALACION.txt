@@ -1,0 +1,36 @@
+¡DUENDE EN LA ARDILA! — PAQUETE PWA v5
+======================================
+
+Contenido de esta carpeta:
+- index.html             Aplicación completa (v5 con copia de seguridad completa y correcciones)
+- manifest.webmanifest   Manifiesto PWA para instalación con icono y pantalla completa
+- sw.js                  Service Worker para funcionamiento 100 % sin conexión
+- icon.svg               Icono vectorial de la app
+- icon-192.png           Icono 192x192 (Android / iOS / escritorio)
+- icon-512.png           Icono 512x512 (pantalla de bienvenida PWA)
+
+CÓMO PUBLICAR E INSTALAR EN CUALQUIER DISPOSITIVO
+-------------------------------------------------
+Para instalarla como app nativa (Android, iPhone/iPad, Windows, macOS, Chromebook y PDI)
+y que el micrófono funcione sin restricciones, sube el contenido de esta carpeta a cualquier
+alojamiento HTTPS gratuito (por ejemplo: Netlify Drop -> app.netlify.com/drop, GitHub Pages,
+o el espacio web del centro educativo).
+
+Solo se necesita conexión a internet la PRIMERA vez para abrir el enlace e instalarla:
+- Android (Chrome / Edge): abre el enlace y pulsa el botón 📲 de la portada (o menú ⋮ -> Instalar aplicación).
+- iPhone / iPad (Safari): abre el enlace en Safari -> botón Compartir -> Añadir a pantalla de inicio.
+- Windows / macOS / Chromebook / PDI (Chrome / Edge): abre el enlace y pulsa 📲 o el icono Instalar en la barra de direcciones.
+
+Tras la instalación, funciona 100 % sin internet.
+
+COPIA DE SEGURIDAD COMPLETA
+---------------------------
+En 🔧 Zona docente -> Copia de seguridad completa puedes exportar un único archivo .json que guarda:
+- Ajustes de accesibilidad y apariencia
+- Perfil de edad y pasos de la asamblea
+- Canciones y cuentos creados por el profesorado
+- Logros del grupo y nombre del aula
+- Dibujos y fotos propios del banco de pictogramas
+- Grabaciones de voz verso a verso del karaoke
+
+Al importar esa copia en otro dispositivo, se restauran todos los datos sin duplicar imágenes ni voces.
